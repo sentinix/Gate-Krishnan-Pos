@@ -1,0 +1,12 @@
+keystore.properties
+signing/
+local.properties
+build/
+.gradle/
+
+.kotlin/
+.DS_Store
+*.jks
+*.keystore
+*.apk
+*.idsig

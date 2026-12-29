@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Lets the app see Sunmi's built-in print service (Android 11+ package visibility). -->
+    <queries>
+        <package android:name="woyou.aidlservice.jiuiv5" />
+        <intent><action android:name="woyou.aidlservice.jiuiv5.IWoyouService" /></intent>
+    </queries>
+    <application
+        android:label="Gate Krishnan &amp; Son"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="${cleartext}"
+        android:allowBackup="false"
+        android:theme="@style/Theme.VegPos">
+        <!-- a bill or report picture shared to WhatsApp (View → Share) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
